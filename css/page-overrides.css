@@ -2773,6 +2773,23 @@ picture {
     .availability-time-block { min-height: 0; text-align: center; }
 }
 
+.monitoring-live-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #1a2340;
+    border-radius: 0.5rem;
+    background: #1a2340;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.monitoring-live-link:hover { background: #2c3c61; }
+.monitoring-live-link:focus-visible { outline: 3px solid #2196f3; outline-offset: 3px; }
+
 /* Keep the hero name on one line on mobile. */
 #home .hero-name { white-space: nowrap; }
 
