@@ -101,6 +101,14 @@
     closeButton.addEventListener("click", closeCaseStudy);
 
     document.addEventListener("keydown", (event) => {
+        const rowLink = event.target.closest?.(".case-study-row-link");
+        if (rowLink && (event.code === "Space" || event.key === " ")) {
+            event.preventDefault();
+            rowLink.click();
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && dialog.open) {
             event.preventDefault();
             closeCaseStudy();

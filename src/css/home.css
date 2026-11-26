@@ -45,7 +45,7 @@ section {
 }
 
 #home {
-    background: #1a2340;
+    background: var(--portfolio-bg-home, #1a2340);
     overflow: hidden;
     position: relative;
     min-height: 100vh;

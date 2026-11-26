@@ -541,12 +541,44 @@ const initializeAiPromptCarousels = () => {
 
         if (!viewport || !previousButton || !nextButton || cards.length === 0) return;
 
+        const dots = document.createElement("div");
+        dots.className = "project-marquee-dots";
+        dots.setAttribute("role", "group");
+        dots.setAttribute("aria-label", "Choose an AI Prompt project");
+        const dotButtons = cards.map((card, index) => {
+            const button = document.createElement("button");
+            const projectName = card.querySelector("h4")?.textContent?.trim() || `Project ${index + 1}`;
+            button.type = "button";
+            button.setAttribute("aria-label", `Show ${projectName}`);
+            button.setAttribute("aria-current", String(index === 0));
+            button.addEventListener("click", () => {
+                const viewportRect = viewport.getBoundingClientRect();
+                const cardRect = card.getBoundingClientRect();
+                viewport.scrollTo({
+                    left: viewport.scrollLeft + cardRect.left - viewportRect.left,
+                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+                });
+                activeAiIndex = index;
+                updateDots();
+                syncAiPromptVideos();
+            });
+            dots.append(button);
+            return button;
+        });
+        viewport.insertAdjacentElement("afterend", dots);
+
         const getStep = () => cards[0].getBoundingClientRect().width + 16;
         const aiVideos = cards.map((card) => card.querySelector("video")).filter(Boolean);
         const cardVisibility = new Map(cards.map((card, index) => [index, 0]));
         let activeAiIndex = 0;
         let visibleAiIndex = -1;
         let isCarouselVisible = false;
+
+        const updateDots = () => {
+            dotButtons.forEach((button, index) => {
+                button.setAttribute("aria-current", String(index === activeAiIndex));
+            });
+        };
 
         const syncAiPromptVideos = () => {
             aiVideos.forEach((video) => {
@@ -646,7 +678,10 @@ const initializeAiPromptCarousels = () => {
                 .filter(([, ratio]) => ratio >= 0.5)
                 .sort((a, b) => b[1] - a[1])[0];
             visibleAiIndex = mostVisibleCard ? mostVisibleCard[0] : -1;
-            if (visibleAiIndex !== -1) activeAiIndex = visibleAiIndex;
+            if (visibleAiIndex !== -1) {
+                activeAiIndex = visibleAiIndex;
+                updateDots();
+            }
             syncAiPromptVideos();
         }, {
             root: viewport,

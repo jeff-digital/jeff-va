@@ -1,9 +1,39 @@
 # Jeff — Portfolio
 
+## Folder guide
+
+```text
+Portfolio/
+  assets/               Public files served by the website
+    images/             Profile photos, logos, and tool icons
+    certificates/       Certificate images, PDFs, and thumbnails
+    documents/          Downloadable resumes
+    projects/           Project screenshots, samples, and video posters
+    site-*.css / *.js   Generated production bundles; do not edit directly
+  src/                  Editable website source
+    css/                Stylesheets, including generated Tailwind utilities
+    js/                 Navigation, panels, forms, and other interactions
+    input.css           Tailwind source directives
+  config/               Tailwind configuration
+  scripts/              Production build script
+  .local/               Local scratch files (ignored by Git and deployment)
+  node_modules/         Installed build dependencies (managed by pnpm)
+  index.html            Main website
+```
+
+Keep the package files, README, main HTML page, search-engine verification file,
+`robots.txt`, `sitemap.xml`, and Cloudflare files at the root. These are entry
+points for the website, package manager, search engines, or hosting service.
+Put new media in the matching `assets/` subfolder and update its HTML or JavaScript
+reference. Keep temporary exports in `.local/`, rather than alongside the site.
+`_redirects` preserves the old media URLs on Cloudflare after this reorganization.
+For Tailwind CLI work, use `--config config/tailwind.config.js`,
+`--input src/input.css`, and `--output src/css/tailwind.css` from the project root.
+
 ## Building production assets
 
 The homepage serves committed, minified CSS and JavaScript from `assets/`.
-After editing files in `css/` or `js/`, run `pnpm install` followed by
+After editing files in `src/css/` or `src/js/`, run `pnpm install` followed by
 `pnpm build`, then commit the updated homepage and generated assets together.
 The build preserves the existing stylesheet cascade and script order, and uses
 content hashes so changed files receive new URLs. The static host does not need
@@ -19,8 +49,8 @@ Cloudflare currently serves the repository root as its static assets directory.
 excluding `node_modules`, Git metadata, temporary files, and build tooling.
 When adding a new public top-level folder, also add it to this allowlist.
 
-Images in `assets/` are resized WebP delivery variants; original project images
-remain available in their original folders. The hero has preloaded responsive
+Images directly in `assets/` are resized WebP delivery variants; original images
+are grouped in its named subfolders. The hero has preloaded responsive
 400px and 800px AVIF variants, WebP fallbacks, and high fetch priority. Other
 content images load lazily. Keep the preload and picture source lists in sync
 to avoid duplicate downloads. The home and About sections render without entry fades.

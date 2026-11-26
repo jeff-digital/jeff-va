@@ -1,6 +1,28 @@
 # Cloudflare static assets: hashed filenames change whenever their content changes.
-/assets/*
+/assets/site-*
   Cache-Control: public, max-age=31536000, immutable
+
+/assets/img-*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/portrait-*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/inter-*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Original media keeps stable filenames and must revalidate when updated.
+/assets/images/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/certificates/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/documents/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/projects/*
+  Cache-Control: public, max-age=0, must-revalidate
 
 /
   Cache-Control: public, max-age=0, must-revalidate

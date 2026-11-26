@@ -4,13 +4,13 @@ import { transform } from 'esbuild';
 
 // Keep the original cascade and script execution order. Commit generated assets
 // so the static host can serve the repository without a build step.
-const styles = ['css/fonts.css', 'css/icons.css', 'css/home.css', 'css/page-overrides.css', 'css/tailwind.css'];
-const scripts = ['menu', 'navigation', 'timezone', 'certificate', 'main', 'case-studies', 'contact-form', 'project-filter', 'reveal', 'core-categories'];
+const styles = ['src/css/fonts.css', 'src/css/icons.css', 'src/css/home.css', 'src/css/page-overrides.css', 'src/css/tailwind.css'];
+const scripts = ['menu', 'navigation', 'timezone', 'certificate', 'main', 'case-studies', 'contact-form', 'project-filter', 'media-lightbox', 'reveal', 'core-categories'];
 await mkdir('assets', { recursive: true });
 const outputs = [];
 for (const [extension, files, options] of [
   ['css', styles, {}],
-  ['js', scripts.map(name => `js/${name}.js`), { format: 'iife' }],
+  ['js', scripts.map(name => `src/js/${name}.js`), { format: 'iife' }],
 ]) {
   const source = (await Promise.all(files.map(file => readFile(file, 'utf8')))).join(extension === 'css' ? '\n' : '\n;\n');
   const { code } = await transform(source, { loader: extension, minify: true, target: 'es2020', legalComments: 'none', ...options });

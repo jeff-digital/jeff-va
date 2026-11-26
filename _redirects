@@ -1,0 +1,6 @@
+# Preserve previously shared media URLs after folder organization.
+/certificate.html / 301
+/image/* /assets/images/:splat 301
+/certificate/* /assets/certificates/:splat 301
+/documents/* /assets/documents/:splat 301
+/project/* /assets/projects/:splat 301

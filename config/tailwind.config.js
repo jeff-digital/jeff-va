@@ -1,8 +1,7 @@
 module.exports = {
     content: [
         "./index.html",
-        "./certificate.html",
-        "./js/**/*.js"
+        "./src/js/**/*.js"
     ],
     theme: {
         extend: {

@@ -5,7 +5,7 @@ const certificateData = [
         issuer: "HubSpot Academy",
         date: "2026",
         category: "crm",
-        imageSrc: "certificate/saleshub.png",
+        imageSrc: "assets/certificates/saleshub.png",
         verifyUrl: "https://app-na2.hubspot.com/academy/achievements/4834zrfd/en/1/jeffrey-almocera/hubspot-sales-hub-software-certified"
     },
     {
@@ -13,15 +13,15 @@ const certificateData = [
         issuer: "Generative AI Mastermind",
         date: "2026",
         category: "ai",
-        imageSrc: "certificate/thumbs/ai-placeholder.svg",
-        verifyUrl: "certificate/generativeai.pdf"
+        imageSrc: "assets/certificates/thumbs/ai-placeholder.svg",
+        verifyUrl: "assets/certificates/generativeai.pdf"
     },
     {
         title: "Google Ads Search Certification",
         issuer: "Google Skillshop",
         date: "2026",
         category: "digital-marketing",
-        imageSrc: "certificate/accredible-google-ads.webp",
+        imageSrc: "assets/certificates/accredible-google-ads.webp",
         verifyUrl: "https://skillshop.credential.net/bb90a964-e819-4fdf-ae95-44d8e8d87e62#acc.V6yusFR7"
     },
     {
@@ -29,16 +29,16 @@ const certificateData = [
         issuer: "HubSpot Academy",
         date: "2026",
         category: "digital-marketing",
-        imageSrc: "certificate/sales.png",
-        verifyUrl: "certificate/sales.png"
+        imageSrc: "assets/certificates/sales.png",
+        verifyUrl: "assets/certificates/sales.png"
     },
     {
         title: "Digital Marketing Certified",
         issuer: "HubSpot Academy",
         date: "2026",
         category: "digital-marketing",
-        imageSrc: "certificate/digital.png",
-        verifyUrl: "certificate/digital.png"
+        imageSrc: "assets/certificates/digital.png",
+        verifyUrl: "assets/certificates/digital.png"
     }
 ];
 
