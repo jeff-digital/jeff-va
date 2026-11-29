@@ -27,58 +27,19 @@
     document.body.append(dialog);
 
     let activeTrigger = null;
-    let activeMedia = null;
-
-    const openPreview = (trigger, media, heading, isVideo = false) => {
-        if (dialog.open || !media) return;
-        activeTrigger = trigger;
-        activeMedia = media;
-        title.textContent = heading || "Project preview";
-        content.replaceChildren(media);
-
-        if (isVideo) {
-            window.pausePortfolioVideos?.();
-            media.controls = true;
-            media.autoplay = true;
-            media.loop = false;
-            media.muted = true;
-            media.volume = 0;
-            media.preload = "metadata";
-            media.playsInline = true;
-        }
-
-        dialog.showModal();
-        if (isVideo) {
-            const playResult = media.play();
-            if (playResult && typeof playResult.catch === "function") {
-                playResult.catch(() => {
-                    media.controls = true;
-                });
-            }
-        }
-    };
 
     const openImagePreview = (card) => {
         const image = card.querySelector(".ux-work-image");
-        if (!image) return;
+        if (dialog.open || !image) return;
 
         const preview = new Image();
         preview.src = image.currentSrc || image.src;
         preview.alt = image.alt;
         preview.decoding = "async";
-        const heading = card.querySelector("h4")?.textContent?.trim() || image.alt;
-        openPreview(card, preview, heading);
-    };
-
-    const openVideoPreview = (card) => {
-        const sourceVideo = card.querySelector("video");
-        if (!sourceVideo) return;
-
-        const preview = sourceVideo.cloneNode(true);
-        preview.removeAttribute("autoplay");
-        preview.preload = "metadata";
-        const heading = card.querySelector("h4")?.textContent?.trim() || "Video preview";
-        openPreview(card, preview, heading, true);
+        activeTrigger = card;
+        title.textContent = card.querySelector("h4")?.textContent?.trim() || image.alt || "Project preview";
+        content.replaceChildren(preview);
+        dialog.showModal();
     };
 
     document.querySelectorAll("#project-panel-website .ux-work-card").forEach((card) => {
@@ -89,42 +50,19 @@
         card.setAttribute("aria-label", `View ${card.querySelector("h4")?.textContent?.trim() || "project"} image`);
     });
 
-    document.querySelectorAll("#meeting .video-carousel-card, #meeting .project-marquee-card").forEach((card) => {
-        card.tabIndex = 0;
-        card.setAttribute("aria-haspopup", "dialog");
-        card.setAttribute("aria-controls", dialog.id);
-    });
-
     document.addEventListener("click", (event) => {
         const imageCard = event.target.closest("#project-panel-website .ux-work-card");
-        if (imageCard) {
-            event.preventDefault();
-            openImagePreview(imageCard);
-            return;
-        }
-
-        const videoCard = event.target.closest("#meeting .video-carousel-card, #meeting .project-marquee-card");
-        if (!videoCard || event.target.closest("button")) return;
-
+        if (!imageCard) return;
         event.preventDefault();
-        event.stopPropagation();
-        openVideoPreview(videoCard);
+        openImagePreview(imageCard);
     }, true);
 
     document.addEventListener("keydown", (event) => {
         if (dialog.open || !["Enter", " "].includes(event.key)) return;
         const imageCard = event.target.closest?.("#project-panel-website .ux-work-card");
-        if (imageCard) {
-            event.preventDefault();
-            openImagePreview(imageCard);
-            return;
-        }
-
-        const videoCard = event.target.closest?.("#meeting .video-carousel-card, #meeting .project-marquee-card");
-        if (videoCard && event.target === videoCard) {
-            event.preventDefault();
-            openVideoPreview(videoCard);
-        }
+        if (!imageCard) return;
+        event.preventDefault();
+        openImagePreview(imageCard);
     });
 
     closeButton.addEventListener("click", () => dialog.close());
@@ -132,9 +70,7 @@
         if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener("close", () => {
-        if (activeMedia instanceof HTMLVideoElement) activeMedia.pause();
         content.replaceChildren();
-        activeMedia = null;
         window.resumePortfolioVideos?.();
         activeTrigger?.focus({ preventScroll: true });
         activeTrigger = null;
