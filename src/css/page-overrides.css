@@ -4005,7 +4005,8 @@ footer > div > div.border-t {
 
     #home > div:first-child {
         min-height: auto;
-        padding-block: 5.5rem 2rem !important;
+        /* Clear the fixed header and leave a small gap above the intro. */
+        padding-block: 5.25rem 2rem !important;
     }
 
     #home .grid {
