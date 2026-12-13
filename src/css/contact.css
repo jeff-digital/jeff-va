@@ -1,0 +1,131 @@
+#contact {
+    background:linear-gradient(115deg,#f7faff,#edf3ff);
+    border-top:1px solid var(--line);
+    padding:clamp(44px,5vw,76px) 0;
+}
+.contact-layout {
+    display:grid;
+    grid-template-columns:minmax(0,.9fr) minmax(0,1fr);
+    gap:clamp(42px,7vw,100px);
+    align-items:center;
+}
+#contact-title {
+    font-size:clamp(40px,3.7vw,54px);
+    line-height:1.07;
+    letter-spacing:-.06em;
+    font-weight:740;
+}
+#contact-title span { color:var(--accent) }
+.contact-intro { color:var(--muted); font-size:16px; margin:16px 0 21px; max-width:46ch }
+#availability { display:flex; align-items:center; gap:15px; font-size:13px; color:var(--muted) }
+#availability img { width:54px; height:54px; object-fit:cover; object-position:top; border-radius:50%; box-shadow:0 0 0 3px white }
+#availabilityStatus { font-size:14px; margin-bottom:2px }
+#availabilityState { color:var(--ink); font-weight:660; margin-right:5px }
+#availabilityState::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:#cb800c; margin-right:8px; vertical-align:2px }
+[data-state="active"] #availabilityState::before { background:#0a9c67 }
+.contact-options h3 { font-size:17px; font-weight:670; margin:26px 0 10px; letter-spacing:-.02em }
+.contact-booking { border:1px solid #dbe4f4; border-radius:16px; overflow:hidden; background:#ffffffdb }
+.contact-booking-link, .contact-link-name, .contact-booking-hint, .direct-links, .contact-pill {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.contact-booking-link { justify-content:space-between; padding:13px 17px; font-size:15px; font-weight:590 }
+.contact-booking-link + .contact-booking-link { border-top:1px solid var(--line) }
+.contact-link-name img { width:23px; height:23px; object-fit:contain }
+.contact-booking-hint { color:var(--muted); font-size:13px; font-weight:480; gap:16px }
+.contact-booking-hint svg { width:17px; color:var(--accent) }
+.contact-booking-link:hover { color:var(--accent); background:#f4f8ff }
+.direct-links { gap:24px; margin-top:17px; flex-wrap:wrap }
+.direct-links a { min-height:40px; font-size:14px; font-weight:590; gap:7px }
+.direct-links svg { width:19px; color:var(--accent) }
+.direct-links a:first-child svg { color:#008a59 }
+.direct-links a:hover { color:var(--accent) }
+.contact-form-card {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+    background:white;
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:clamp(24px,2.6vw,38px);
+    box-shadow:0 14px 40px #163b8410;
+}
+.contact-field-wide { grid-column:1/-1 }
+#contact-form-title { font-size:26px; font-weight:710; letter-spacing:-.045em; line-height:1.25; margin-bottom:4px }
+.contact-form-card label { display:block; margin-bottom:6px; font-size:14px; font-weight:570 }
+.contact-form-card :is(input,select,textarea) {
+    display:block;
+    width:100%;
+    padding:11px 13px;
+    line-height:1.5;
+    font-size:15px;
+    border:1px solid #cfd9e9;
+    border-radius:10px;
+    background:#fbfcff;
+    color:var(--ink);
+    scroll-margin-top:150px;
+}
+.contact-form-card :is(input,textarea)::placeholder, .contact-form-card select:invalid { color:#68768c; opacity:1 }
+.contact-form-card select option { color:var(--ink) }
+.contact-form-card textarea { min-height:108px; resize:vertical }
+.contact-form-card :is(input,select,textarea):focus { outline:3px solid #dce6ff; border-color:var(--accent); background:white }
+.contact-form-card [aria-invalid="true"] { border-color:#bf3846 }
+.field-error, #contactFormStatus:not(:empty) { display:block; color:#ac2037; font-size:13px; margin-top:4px }
+#contactSubmit {
+    width:100%;
+    background:var(--accent);
+    color:white;
+    border-radius:11px;
+    padding:13px;
+    font-size:15px;
+    font-weight:630;
+}
+#contactSubmit:enabled::after { content:"↗"; margin-left:10px; font-size:18px; line-height:1 }
+#contactSubmit:enabled:hover { background:#163fb6 }
+#contactSubmit:disabled { opacity:.7; cursor:wait }
+#contact a:focus-visible { outline:2px solid var(--accent); outline-offset:-2px }
+.site-end { color:white; background:#101f3c !important }
+.site-end :where(.end-top,.end-base,nav,.signature,nav a) { display:flex; align-items:center; flex-wrap:wrap }
+.site-end :is(.end-top,.end-base) { justify-content:space-between; gap:18px }
+.end-top { padding:36px 0 }
+.site-end .signature { gap:16px; font-size:17px; font-weight:650; letter-spacing:-.025em }
+.signature small { display:block; color:#bdcae2; font-weight:440; letter-spacing:0; font-size:13px }
+.signature .brand span { color:#739cff }
+.site-end nav { gap:24px; font-size:14px }
+.site-end nav a { gap:7px }
+.site-end nav svg { width:17px }
+.end-base { border-top:1px solid #ffffff26; font-size:13px; color:#c4d0e5; padding:22px 0 }
+.site-end a:hover { color:#a7c3ff }
+@media (max-width:1080px) {
+    .contact-layout { gap:30px; grid-template-columns:1fr 1.12fr }
+    .direct-links { gap:12px }
+    .contact-form-card { gap:14px }
+}
+@media (max-width:940px) {
+    .contact-layout { grid-template-columns:minmax(0,1fr); max-width:610px }
+    .contact-intro { max-width:none }
+    .site-end nav { gap:16px }
+}
+@media (max-width:600px) {
+    .contact-form-card { grid-template-columns:minmax(0,1fr); padding:22px 18px; border-radius:18px }
+    .contact-form-card :is(input,select,textarea) { font-size:16px }
+    #contact-form-title { font-size:23px }
+    #contact-title { font-size:clamp(30px,9vw,42px) }
+    #availabilityTiming { display:block }
+    #availability { gap:12px; font-size:12px }
+    .contact-booking-link { font-size:14px; padding:13px 11px }
+    .contact-link-name { gap:8px }
+    .contact-link-name img { width:20px; height:20px }
+    .contact-booking-hint { font-size:12px; gap:6px }
+    .direct-links { justify-content:space-between; gap:6px }
+    .direct-links a { font-size:13px; gap:4px }
+    .direct-links svg { width:16px }
+    .site-end nav { display:grid; width:100%; grid-template-columns:1fr 1fr; font-size:13px }
+    .site-end .end-base { display:grid; gap:8px }
+    .end-top { padding:24px 0 }
+}
+@media (max-width:360px) {
+    .contact-booking-hint { font-size:0; gap:0 }
+    .direct-links a { font-size:12px }
+}

@@ -10,6 +10,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!form || !submitButton || !status || !successModal || !closeModalButton || !purposeSelect || !otherPurposeField || !otherPurposeInput) return;
 
+    // Leave native validation enabled if JavaScript is unavailable.
+    form.noValidate = true;
+    const fields = Array.from(form.querySelectorAll("[required], #contactOtherPurpose"));
+    const hints = {
+        contactName: "Enter your name.",
+        contactEmail: "Enter a valid email address.",
+        contactPurpose: "Choose a topic.",
+        contactOtherPurpose: "Add a topic.",
+        contactMessage: "Write a short message."
+    };
+    function validate(field) {
+        const invalid = field.required && (!field.value.trim() || !field.validity.valid);
+        const id = field.id + "Error";
+        let hint = document.getElementById(id);
+        if (invalid) {
+            if (!hint) {
+                hint = document.createElement("span");
+                hint.id = id;
+                hint.className = "field-error";
+                hint.textContent = hints[field.id];
+                field.after(hint);
+            }
+            field.setAttribute("aria-invalid", "true");
+            field.setAttribute("aria-describedby", id);
+        } else {
+            hint?.remove();
+            field.removeAttribute("aria-invalid");
+            field.removeAttribute("aria-describedby");
+        }
+        return !invalid;
+    }
+    fields.forEach(field => field.addEventListener("input", () => {
+        if (field.hasAttribute("aria-invalid")) validate(field);
+    }));
+
     const syncOtherPurposeField = () => {
         const isOtherSelected = purposeSelect.value === "Other";
         otherPurposeField.classList.toggle("hidden", !isOtherSelected);
@@ -17,6 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!isOtherSelected) {
             otherPurposeInput.value = "";
+            validate(otherPurposeInput);
         }
     };
 
@@ -55,6 +91,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (submitButton.disabled) return;
+        status.textContent = "";
+        const errors = fields.filter(field => !validate(field));
+        if (errors.length) {
+            errors[0].focus();
+            return;
+        }
         submitButton.disabled = true;
         submitButton.textContent = "Sending...";
         status.textContent = "";

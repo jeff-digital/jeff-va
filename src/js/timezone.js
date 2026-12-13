@@ -1,123 +1,88 @@
 (() => {
-    const manilaFormatter = new Intl.DateTimeFormat("en-US", {
-        timeZone: "Asia/Manila",
+    const status = document.getElementById("availabilityStatus");
+    const phrase = document.getElementById("availabilityState");
+    const timing = document.getElementById("availabilityTiming");
+    const timezoneNote = document.getElementById("availabilityTimezone");
+    if (!status || !phrase || !timing || !timezoneNote) return;
+
+    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+    const timeFormatter = new Intl.DateTimeFormat("en-US", {
+        timeZone,
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true
+    });
+    const dateFormatter = new Intl.DateTimeFormat("en-US", {
+        timeZone,
         year: "numeric",
         month: "numeric",
         day: "numeric"
     });
-    const hours = document.getElementById("clientAvailability");
-    const timezone = document.getElementById("clientTimezone");
-    const localAvailability = document.getElementById("clientLocalAvailability");
-    const localTimezone = document.getElementById("clientLocalTimezone");
-    const status = document.getElementById("availabilityStatus");
-    const weekdayShiftStarts = new Set([1, 2, 3, 4, 5]);
-    const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Local time";
-    const localDateFormatter = new Intl.DateTimeFormat(undefined, {
-        weekday: "long",
-        month: "short",
-        day: "numeric"
-    });
-    const localTimeFormatter = new Intl.DateTimeFormat(undefined, {
-        hour: "numeric",
-        minute: "2-digit"
-    });
-    const localZoneFormatter = new Intl.DateTimeFormat(undefined, {
-        timeZoneName: "short"
-    });
+    const weekdayFormatter = new Intl.DateTimeFormat("en-US", { timeZone, weekday: "long" });
+    const formatTime = (date) => timeFormatter.format(date).replace(/\s+(?=AM|PM)/, "\u00a0");
+    const hour = 60 * 60 * 1000;
+    const day = 24 * hour;
 
-    if (hours) hours.textContent = "8:00 PM–5:00 AM";
-    if (timezone) timezone.textContent = "Philippine Time (UTC+8)";
+    const localCalendarDay = (date) => {
+        const parts = dateFormatter.formatToParts(date);
+        const value = (type) => Number(parts.find((part) => part.type === type).value);
+        return Date.UTC(value("year"), value("month") - 1, value("day"));
+    };
 
-    function getManilaCalendarDate(date) {
-        const parts = manilaFormatter.formatToParts(date);
-        const value = type => Number(parts.find(part => part.type === type).value);
-        return {
-            year: value("year"),
-            month: value("month"),
-            day: value("day")
-        };
-    }
+    const shiftStartingOn = (utcDay) => {
+        const weekday = new Date(utcDay).getUTCDay();
+        if (weekday === 0 || weekday === 6) return null;
 
-    function getShiftWindow(now) {
-        const manilaDate = getManilaCalendarDate(now);
-        const calendarDay = Date.UTC(manilaDate.year, manilaDate.month - 1, manilaDate.day);
-        const shifts = [];
+        // 8 PM Philippine time is noon UTC throughout the year.
+        const start = utcDay + 12 * hour;
+        return { start, end: start + 9 * hour };
+    };
 
-        for (let offset = -1; offset <= 7; offset += 1) {
-            const shiftDate = new Date(calendarDay + offset * 86400000);
-            if (!weekdayShiftStarts.has(shiftDate.getUTCDay())) continue;
+    const updateAvailability = () => {
+        const now = Date.now();
+        const utcDay = Math.floor(now / day) * day;
+        const activeShift = [-1, 0, 1]
+            .map((offset) => shiftStartingOn(utcDay + offset * day))
+            .find((shift) => shift && shift.start <= now && now < shift.end);
 
-            // Philippine time is UTC+8 year-round: 8:00 PM PHT equals 12:00 PM UTC.
-            const start = new Date(Date.UTC(
-                shiftDate.getUTCFullYear(),
-                shiftDate.getUTCMonth(),
-                shiftDate.getUTCDate(),
-                12
-            ));
-            shifts.push({ start, end: new Date(start.getTime() + 9 * 60 * 60 * 1000) });
+        let state = "active";
+        let label = "Available now";
+        let suffix;
+        if (activeShift) {
+            suffix = `until ${formatTime(activeShift.end)} your time`;
+        } else {
+            let nextShift;
+            for (let offset = 0; offset <= 8; offset += 1) {
+                const shift = shiftStartingOn(utcDay + offset * day);
+                if (shift && shift.start > now) {
+                    nextShift = shift;
+                    break;
+                }
+            }
+            if (!nextShift) return;
+
+            const daysUntil = (localCalendarDay(nextShift.start) - localCalendarDay(now)) / day;
+            const when = daysUntil === 0 ? "today"
+                : daysUntil === 1 ? "tomorrow"
+                : weekdayFormatter.format(nextShift.start);
+            state = "away";
+            label = "Next available";
+            suffix = `${when} at ${formatTime(nextShift.start)} your time`;
         }
 
-        const active = shifts.find(shift => now >= shift.start && now < shift.end);
-        return active || shifts.find(shift => shift.start > now);
-    }
-
-    function formatLocalShift(shift) {
-        const startDate = localDateFormatter.format(shift.start);
-        const endDate = localDateFormatter.format(shift.end);
-        const startTime = localTimeFormatter.format(shift.start);
-        const endTime = localTimeFormatter.format(shift.end);
-
-        return startDate === endDate
-            ? `${startDate} · ${startTime}–${endTime}`
-            : `${startDate}, ${startTime}–${endDate}, ${endTime}`;
-    }
-
-    function formatDuration(milliseconds) {
-        const totalMinutes = Math.max(1, Math.ceil(milliseconds / 60000));
-        const days = Math.floor(totalMinutes / 1440);
-        const hoursRemaining = Math.floor((totalMinutes % 1440) / 60);
-        const minutesRemaining = totalMinutes % 60;
-        const parts = [];
-
-        if (days) parts.push(`${days} ${days === 1 ? "day" : "days"}`);
-        if (hoursRemaining) parts.push(`${hoursRemaining} ${hoursRemaining === 1 ? "hour" : "hours"}`);
-        if (minutesRemaining && parts.length < 2) {
-            parts.push(`${minutesRemaining} ${minutesRemaining === 1 ? "minute" : "minutes"}`);
+        if (status.dataset.state !== state) {
+            status.dataset.state = state;
+            phrase.textContent = label;
         }
+        if (timing.textContent !== suffix) timing.textContent = suffix;
+    };
 
-        return parts.slice(0, 2).join(" ");
-    }
-
-    function updateClientAvailability() {
-        if (!status || !localAvailability || !localTimezone) return;
-        const now = new Date();
-        const shift = getShiftWindow(now);
-        if (!shift) return;
-
-        const available = now >= shift.start && now < shift.end;
-        const target = available ? shift.end : shift.start;
-        const zonePart = localZoneFormatter
-            .formatToParts(shift.start)
-            .find(part => part.type === "timeZoneName")?.value;
-
-        localAvailability.textContent = formatLocalShift(shift);
-        localTimezone.textContent = zonePart && zonePart !== localZone
-            ? `${localZone} (${zonePart})`
-            : localZone;
-        status.textContent = available
-            ? `Online now · ${formatDuration(target - now)} remaining`
-            : `Offline now · Online in ${formatDuration(target - now)}`;
-        status.className = available
-            ? "availability-message availability-message--available"
-            : "availability-message availability-message--unavailable";
-    }
-
-    updateClientAvailability();
-    window.setInterval(() => {
-        if (!document.hidden) updateClientAvailability();
-    }, 30000);
+    timezoneNote.textContent = `Times shown in ${timeZone.replaceAll("_", " ")}.`;
+    status.title = timezoneNote.textContent;
+    updateAvailability();
+    window.setInterval(updateAvailability, 30000);
+    window.addEventListener("pageshow", updateAvailability);
     document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) updateClientAvailability();
+        if (!document.hidden) updateAvailability();
     });
-    window.addEventListener("pageshow", updateClientAvailability);
 })();

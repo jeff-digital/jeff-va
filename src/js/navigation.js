@@ -1,6 +1,6 @@
 (() => {
     const nav = document.getElementById("mainNav");
-    const header = document.querySelector(".site-header");
+    const header = document.querySelector(".mast");
     const portfolio = document.getElementById("portfolio");
     const portfolioTabList = portfolio?.querySelector("[data-portfolio-tabs]");
     const portfolioContent = portfolio?.querySelector(".portfolio-work-content");
@@ -26,14 +26,9 @@
 
     if (portfolioTabs.length) {
         portfolio.classList.add("portfolio-work--interactive");
-        const sidebar = window.matchMedia("(min-width: 56rem)");
-        const updateOrientation = () => {
-            portfolioTabList.setAttribute("aria-orientation", sidebar.matches ? "vertical" : "horizontal");
-        };
+        portfolioTabList.setAttribute("aria-orientation", "horizontal");
         portfolioTabList.setAttribute("role", "tablist");
         portfolioTabList.setAttribute("aria-label", "Portfolio categories");
-        sidebar.addEventListener("change", updateOrientation);
-        updateOrientation();
 
         for (const { link, panel } of portfolioTabs) {
             link.setAttribute("role", "tab");
@@ -53,8 +48,8 @@
         portfolioTabList.addEventListener("keydown", (event) => {
             const index = portfolioTabs.findIndex(({ link }) => link === event.target);
             if (index < 0) return;
-            const previous = sidebar.matches ? "ArrowUp" : "ArrowLeft";
-            const next = sidebar.matches ? "ArrowDown" : "ArrowRight";
+            const previous = "ArrowLeft";
+            const next = "ArrowRight";
             const count = portfolioTabs.length;
             let targetIndex;
 
@@ -86,7 +81,7 @@
     }
 
     const sectionLinks = Array.from(document.querySelectorAll(
-        '#mainNav a[href^="#"], #mobileMenu a[href^="#"]'
+        '#links a, #mainNav .action'
     ));
     const navigationSections = sectionLinks
         .map((link) => document.getElementById(link.getAttribute("href").slice(1)))

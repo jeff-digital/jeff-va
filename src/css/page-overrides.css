@@ -1021,7 +1021,7 @@ html:has(dialog[open]) body {
 }
 
 .certificate-lightbox[open] {
-    animation: certificate-panel-enter 260ms ease-out both;
+    animation: certificate-panel-enter 180ms ease-out;
 }
 
 .certificate-lightbox::backdrop {
@@ -1037,8 +1037,8 @@ html:has(dialog[open]) body {
 }
 
 @keyframes certificate-panel-enter {
-    from { opacity: 0; transform: translateX(24px); }
-    to { opacity: 1; transform: translateX(0); }
+    from { transform: translateX(16px); }
+    to { transform: translateX(0); }
 }
 
 .certificate-lightbox-close {
@@ -1137,10 +1137,6 @@ html:has(dialog[open]) body {
     font-size: 0.88rem;
     font-weight: 700;
     text-decoration: none;
-}
-
-body.certificate-lightbox-open {
-    overflow: hidden;
 }
 
 #about :is(a, button):focus-visible,
@@ -1377,8 +1373,7 @@ body {
     background: rgba(33, 150, 243, 0.18) !important;
 }
 
-#home .home-socials svg,
-#contact .flex.h-11.w-11 > svg {
+#home .home-socials svg {
     display: block;
     width: 1.25rem;
     height: 1.25rem;
@@ -1414,8 +1409,7 @@ body {
 }
 
 #about,
-#project-archive,
-#availability {
+#project-archive {
     background-color: var(--portfolio-bg-light) !important;
 }
 
@@ -1720,52 +1714,6 @@ body {
     content: "";
 }
 
-#contact > div {
-    padding-block: var(--portfolio-section-space) !important;
-}
-
-#contact > div > .grid {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(2rem, 5vw, 4rem);
-}
-
-#contact form {
-    border: 1px solid var(--portfolio-line);
-    border-radius: 1rem;
-    background: #fff;
-    padding: clamp(1.25rem, 3vw, 2rem);
-    box-shadow: 0 16px 40px rgba(26, 35, 64, 0.08);
-}
-
-#contact label {
-    display: block;
-    margin-bottom: 0.4rem;
-    color: #34405a;
-    font-size: 0.84rem;
-    font-weight: 650;
-}
-
-#contact input,
-#contact select {
-    min-height: 3rem;
-}
-
-#contact textarea {
-    min-height: 9rem;
-    resize: vertical;
-}
-
-#contact form button[type="submit"] {
-    min-height: 3rem;
-    border: 1px solid var(--portfolio-blue);
-    border-radius: 0.7rem;
-    background: var(--portfolio-blue) !important;
-    color: #fff !important;
-    font-weight: 700;
-}
-
-#contact form button[type="submit"]:focus-visible,
-#contact a:focus-visible,
 #home a:focus-visible,
 #about button:focus-visible {
     outline: 3px solid var(--portfolio-blue);
@@ -1880,13 +1828,6 @@ body {
         justify-self: center;
     }
 
-    #contact > div > .grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    #contact form {
-        padding: 1.25rem;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2019,36 +1960,6 @@ section.reveal.bg-\[\#1a2340\]:not(#home):not(#meeting) p {
         var(--portfolio-bg-creative) !important;
 }
 
-.creative-section-intro {
-    max-width: 39rem;
-    margin-bottom: 3.5rem;
-}
-
-.creative-section-intro > p {
-    color: #9ecbff !important;
-    font-size: 0.72rem !important;
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-}
-
-.creative-section-intro h2 {
-    margin-top: 0.75rem;
-    color: white;
-    font-size: clamp(2.1rem, 4vw, 3.6rem);
-    font-weight: 800;
-    letter-spacing: -0.055em;
-    line-height: 1;
-}
-
-.creative-section-intro span {
-    display: block;
-    margin-top: 1rem;
-    color: rgba(218, 231, 255, 0.78);
-    font-size: 0.98rem;
-    line-height: 1.65;
-}
-
 #meeting .project-marquee-card,
 #meeting .video-carousel-card {
     border-color: rgba(174, 205, 255, 0.18);
@@ -2060,74 +1971,6 @@ section.reveal.bg-\[\#1a2340\]:not(#home):not(#meeting) p {
 #meeting .project-marquee-copy {
     min-height: 6.8rem;
     background: rgba(11, 19, 35, 0.92);
-}
-
-/* Contact is a direct, confident close to the client journey. */
-#contact {
-    background:
-        linear-gradient(135deg, var(--portfolio-bg-contact-start) 0%, var(--portfolio-bg-contact-middle) 52%, var(--portfolio-bg-contact-end) 100%) !important;
-}
-
-#contact > div {
-    padding-top: 7rem;
-    padding-bottom: 7rem;
-}
-
-#contact aside > span {
-    border: 1px solid rgba(33, 150, 243, 0.18);
-    background: rgba(33, 150, 243, 0.09) !important;
-    color: #1f70ac !important;
-}
-
-#contact aside > h2,
-#contact aside > h2 + p {
-    letter-spacing: -0.055em;
-}
-
-#contact aside > h2 + p {
-    color: #2d7fc0 !important;
-}
-
-#contact aside .rounded-xl,
-#contact form,
-#contact form + * {
-    border-color: var(--portfolio-line) !important;
-}
-
-#contact input,
-#contact select,
-#contact textarea {
-    border-color: #dbe3ed !important;
-    background: #fbfcfe !important;
-}
-
-#contact input:focus,
-#contact select:focus,
-#contact textarea:focus {
-    border-color: var(--portfolio-blue) !important;
-    box-shadow: 0 0 0 4px rgba(33, 150, 243, 0.12) !important;
-}
-
-#availability > div {
-    padding-top: 5.5rem;
-    padding-bottom: 5.5rem;
-}
-
-#availability > div::before {
-    display: block;
-    margin-bottom: 0.7rem;
-    color: #1f70ac;
-    content: "Working together";
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-}
-
-#availability > div > div {
-    border-color: #cfe5fa !important;
-    border-radius: 1.25rem;
-    box-shadow: 0 14px 32px rgba(33, 150, 243, 0.1);
 }
 
 /* Footer has a focused CTA and simplified information hierarchy. */
@@ -2174,11 +2017,6 @@ footer .border-t {
 }
 
 @media (max-width: 800px) {
-    #contact > div {
-        padding-top: 4.5rem;
-        padding-bottom: 4.5rem;
-    }
-
     .hero-kicker {
         justify-content: center;
         font-size: 0.62rem;
@@ -2186,14 +2024,6 @@ footer .border-t {
 
     .hero-description {
         font-size: 0.94rem !important;
-    }
-
-    .creative-section-intro {
-        margin-bottom: 2.5rem;
-    }
-
-    #contact > div {
-        gap: 3rem;
     }
 
     footer > div {
@@ -2600,9 +2430,6 @@ footer .border-t {
     --portfolio-bg-light: #ffffff;
     --portfolio-bg-cases: #f7f8fa;
     --portfolio-bg-creative: #121b33;
-    --portfolio-bg-contact-start: #f6f9fd;
-    --portfolio-bg-contact-middle: #ffffff;
-    --portfolio-bg-contact-end: #eef6ff;
     --portfolio-ink: #17213d;
     --portfolio-muted: #667085;
     --portfolio-line: #e7ebf1;
@@ -2638,8 +2465,7 @@ body {
 }
 
 #about,
-#project-archive,
-#availability {
+#project-archive {
     background-color: var(--portfolio-bg-light) !important;
 }
 
@@ -2652,15 +2478,11 @@ picture {
     box-shadow: 0 24px 60px rgba(6, 13, 32, 0.34);
 }
 
-#about,
-#contact,
-#availability {
+#about {
     border-top: 1px solid rgba(231, 235, 241, 0.72);
 }
 
-#about p,
-#contact p,
-#availability p {
+#about p {
     color: #536078;
 }
 
@@ -3275,7 +3097,6 @@ picture {
 
 /* Editorial case studies */
 #featured-case-studies { background: var(--portfolio-bg-cases); border-top: 1px solid #e5e9ee; }
-#featured-case-studies-title { font-size: clamp(2rem, 4.5vw, 3.5rem); letter-spacing: -.055em; line-height: 1.08; }
 #featured-case-studies .project-intro { max-width: 39rem; margin-top: 1rem; line-height: 1.7; }
 #featured-case-studies .featured-case-study-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1.75rem; margin-top: 2rem; }
 #featured-case-studies .featured-case-study-card { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; min-height: 0; }
@@ -3441,23 +3262,6 @@ picture {
  .case-project-facts { gap: 1.1rem; }
 }
 
-/* Schedule-based availability message. */
-.availability-time-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 1rem; text-align: left; }
-.availability-time-block { display: flex; min-height: 9.25rem; flex-direction: column; justify-content: center; border: 1px solid #d5e4f2; border-radius: .9rem; background: rgba(255, 255, 255, .72); padding: 1rem; }
-.availability-time-block--local { border-color: #a9d4f7; background: #fff; box-shadow: 0 8px 20px rgba(33, 150, 243, .08); }
-#availability .availability-time-label { margin: 0 0 .55rem; color: #65738b; font-size: .67rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-#availability .availability-time-days { margin: 0 0 .15rem; color: #34425c; font-size: .8rem; font-weight: 700; }
-#availability .availability-time-value { margin: 0; color: #1a2340; font-size: 1rem; font-weight: 800; line-height: 1.4; }
-#availability .availability-time-zone { margin: .35rem 0 0; color: #667085; font-size: .72rem; line-height: 1.45; overflow-wrap: anywhere; }
-.availability-message { margin-top: .5rem; padding: .9rem 1rem; border: 1px solid; border-radius: .75rem; font-size: .875rem; font-weight: 700; line-height: 1.6; }
-#availability .availability-message--available { background: #dcfce7; border-color: #86efac; color: #166534; }
-#availability .availability-message--unavailable { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
-
-@media (max-width: 639px) {
-    .availability-time-grid { grid-template-columns: minmax(0, 1fr); }
-    .availability-time-block { min-height: 0; text-align: center; }
-}
-
 .monitoring-live-link {
     display: inline-flex;
     align-items: center;
@@ -3499,8 +3303,6 @@ picture {
 #featured-case-studies > div,
 #project-archive > div,
 #meeting > div,
-#contact > div,
-#availability > div,
 footer > div {
     width: min(var(--portfolio-container), calc(100% - var(--portfolio-gutter) - var(--portfolio-gutter)));
     max-width: var(--portfolio-container) !important;
@@ -3547,24 +3349,18 @@ footer > div {
 
 #about .about-heading,
 #featured-case-studies > div > div:first-child,
-#project-archive > div > div:first-child,
-.creative-section-intro {
+#project-archive > div > div:first-child {
     text-align: left;
 }
 
 #about .about-heading h2,
-#featured-case-studies-title,
-#project-archive .section-unified-title,
-.creative-section-intro h2 {
+#project-archive .section-unified-title {
     letter-spacing: -0.045em;
     line-height: 1.08;
 }
 
 .section-eyebrow,
-.case-study-eyebrow,
-.creative-section-intro > p,
-#contact aside > span,
-#availability > div::before {
+.case-study-eyebrow {
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.14em;
@@ -3631,8 +3427,6 @@ footer > div {
 #featured-case-studies > div,
 #project-archive > div,
 #meeting > div,
-#contact > div,
-#availability > div,
 footer > div {
     padding-block: var(--portfolio-section-space) !important;
 }
@@ -3780,10 +3574,6 @@ footer > div {
     cursor: zoom-in;
 }
 
-#meeting .creative-section-intro {
-    margin-bottom: 3rem;
-}
-
 #meeting .space-y-10 {
     --tw-space-y-reverse: 0;
     margin-top: 2.5rem;
@@ -3803,24 +3593,6 @@ footer > div {
 #meeting .project-marquee-copy,
 #meeting .video-carousel-card .project-marquee-copy {
     flex: 1;
-}
-
-#contact > div > .grid {
-    align-items: start;
-    gap: 3rem;
-}
-
-#contact form {
-    align-self: start;
-}
-
-#contact form button[type="submit"] {
-    width: 100%;
-}
-
-#availability > div > div {
-    width: min(100%, 56rem);
-    margin-inline: auto;
 }
 
 footer > div {
@@ -4121,10 +3893,6 @@ footer > div > div.border-t {
         padding: 1rem;
     }
 
-    #contact > div > .grid {
-        gap: 2rem;
-    }
-
     footer > div > div:first-child {
         grid-template-columns: minmax(0, 1fr);
         gap: 2rem;
@@ -4186,11 +3954,6 @@ footer > div > div.border-t {
 #featured-case-studies > div {
     padding-top: clamp(3rem, 6vw, 5rem) !important;
     padding-bottom: clamp(3rem, 6vw, 5rem) !important;
-}
-
-#featured-case-studies .case-studies-heading {
-    margin-bottom: 1.25rem;
-    text-align: left;
 }
 
 #featured-case-studies .case-study-eyebrow {
@@ -4847,6 +4610,18 @@ footer .footer-copyright p {
 
 .portfolio-work-content {
     min-width: 0;
+}
+
+.portfolio-work-content .portfolio-tab-heading {
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.4rem, 2.8vw, 2rem);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+
+.portfolio-work-content #meeting > div > .space-y-10 {
+    margin-top: 0;
 }
 
 .portfolio-work--interactive .portfolio-work-content {

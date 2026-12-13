@@ -72,44 +72,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const resumeModal = document.getElementById("resumeModal");
     const resumeTriggers = document.querySelectorAll(".resume-modal-trigger");
-    const closeResumeButtons = document.querySelectorAll(".resume-modal-close");
 
     if (resumeModal) {
-        const closeResumeModal = () => {
-            resumeModal.classList.add("hidden");
-            resumeModal.classList.remove("flex");
-            resumeModal.setAttribute("aria-hidden", "true");
-            document.body.classList.remove("overflow-hidden");
-            window.resumePortfolioVideos?.();
-        };
-
-        const openResumeModal = () => {
-            window.pausePortfolioVideos?.();
-            resumeModal.classList.remove("hidden");
-            resumeModal.classList.add("flex");
-            resumeModal.setAttribute("aria-hidden", "false");
-            document.body.classList.add("overflow-hidden");
-        };
-
-        resumeTriggers.forEach((trigger) => {
-            trigger.addEventListener("click", openResumeModal);
+        resumeTriggers.forEach(trigger => {
+            trigger.addEventListener("click", () => {
+                window.pausePortfolioVideos?.();
+                resumeModal.showModal();
+            });
         });
-
-        closeResumeButtons.forEach((button) => {
-            button.addEventListener("click", closeResumeModal);
+        resumeModal.addEventListener("click", event => {
+            if (event.target !== resumeModal) return;
+            const box = resumeModal.getBoundingClientRect();
+            if (event.clientX < box.left || event.clientX > box.right ||
+                event.clientY < box.top || event.clientY > box.bottom) resumeModal.close();
         });
-
-        resumeModal.addEventListener("click", (event) => {
-            if (event.target === resumeModal) {
-                closeResumeModal();
-            }
-        });
-
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && !resumeModal.classList.contains("hidden")) {
-                closeResumeModal();
-            }
-        });
+        resumeModal.addEventListener("close", () => window.resumePortfolioVideos?.());
     }
 });
 

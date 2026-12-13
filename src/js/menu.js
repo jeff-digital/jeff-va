@@ -1,95 +1,16 @@
-
-const mobileMenuButton =
-    document.getElementById("mobileMenuButton");
-
-const mobileMenu =
-    document.getElementById("mobileMenu");
-
-const mobileMenuOverlay =
-    document.getElementById("mobileMenuOverlay");
-
-const menuIcon =
-    document.getElementById("menuIcon");
-
-function openMobileMenu() {
-
-
-    mobileMenu.classList.remove(
-        "translate-x-full"
-    );
-    mobileMenuOverlay.classList.remove(
-        "opacity-0",
-        "pointer-events-none"
-    );
-    mobileMenuOverlay.classList.add(
-        "opacity-100"
-    );
-    menuIcon.textContent = "×";
-    mobileMenuButton.setAttribute(
-        "aria-expanded",
-        "true"
-    );
-    mobileMenuButton.setAttribute(
-        "aria-label",
-        "Close navigation"
-    );
+const menuToggle = document.querySelector("#menuToggle");
+const links = document.querySelector("#links");
+function setMenu(open) {
+    menuToggle.setAttribute("aria-expanded", String(open));
+    links.classList.toggle("expanded", open);
 }
-
-
-function closeMobileMenu() {
-    mobileMenu.classList.add(
-        "translate-x-full"
-    );
-    mobileMenuOverlay.classList.remove(
-        "opacity-100"
-    );
-    mobileMenuOverlay.classList.add(
-        "opacity-0",
-        "pointer-events-none"
-    );
-    menuIcon.textContent = "☰";
-    mobileMenuButton.setAttribute(
-        "aria-expanded",
-        "false"
-    );
-    mobileMenuButton.setAttribute(
-        "aria-label",
-        "Open navigation"
-    );
-}
-
-if (mobileMenuButton) {
-    mobileMenuButton.addEventListener(
-        "click",
-        
-        function () {
-           const isOpen =
-                mobileMenuButton.getAttribute(
-                    "aria-expanded"
-                ) === "true";
-            if (isOpen) {
-                closeMobileMenu();
-            } else {
-                openMobileMenu();
-            }
-        }
-    );
-
-}
-
-if (mobileMenuOverlay) {
-    mobileMenuOverlay.addEventListener(
-        "click",
-        closeMobileMenu
-    );
-}
-
-
-document
-    .querySelectorAll(".mobile-nav-link")
-    .forEach(link => {
-        link.addEventListener(
-            "click",
-            closeMobileMenu
-        );
-    });
+menuToggle.addEventListener("click", () => setMenu(!links.classList.contains("expanded")));
+document.addEventListener("click", event => {
+    if (!menuToggle.contains(event.target)) setMenu(false);
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && links.classList.contains("expanded")) {
+        setMenu(false);
+        menuToggle.focus();
+    }
+});

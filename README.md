@@ -50,10 +50,9 @@ excluding `node_modules`, Git metadata, temporary files, and build tooling.
 When adding a new public top-level folder, also add it to this allowlist.
 
 Images directly in `assets/` are resized WebP delivery variants; original images
-are grouped in its named subfolders. The hero has preloaded responsive
-400px and 800px AVIF variants, WebP fallbacks, and high fetch priority. Other
-content images load lazily. Keep the preload and picture source lists in sync
-to avoid duplicate downloads. The home and About sections render without entry fades.
+are grouped in its named subfolders. The hero uses 400px and 800px WebP images with high fetch priority. The JPG is used for sharing and structured data. The full-size studio export stays outside the public assets folder.
+
+Edit the hero, service cards, project summaries and certificate list in index.html. Certificate cards link to the issuing organization or local original and use data-preview for the dialog image. The main layout styles are in src/css/portfolio.css. Contact, availability and footer styles are in src/css/contact.css.
 Inter's Latin variable font is subset and self-hosted with `font-display: swap`; local SVG
 masks provide the Font Awesome icons, including the video control states.
 Third-party licenses are in `assets/`.
