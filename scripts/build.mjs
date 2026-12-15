@@ -4,8 +4,8 @@ import { transform } from 'esbuild';
 
 // Keep the original cascade and script execution order. Commit generated assets
 // so the static host can serve the repository without a build step.
-const styles = ['src/css/fonts.css', 'src/css/icons.css', 'src/css/page-overrides.css', 'src/css/tailwind.css', 'src/css/portfolio.css', 'src/css/contact.css'];
-const scripts = ['menu', 'navigation', 'timezone', 'certificate', 'main', 'case-studies', 'contact-form', 'project-filter', 'media-lightbox', 'core-categories'];
+const styles = ['src/css/fonts.css', 'src/css/icons.css', 'src/css/page-overrides.css', 'src/css/tailwind.css', 'src/css/portfolio.css', 'src/css/contact.css', 'src/css/videos.css'];
+const scripts = ['menu', 'navigation', 'timezone', 'certificate', 'main', 'videos', 'case-studies', 'contact-form', 'project-filter', 'media-lightbox', 'core-categories'];
 await mkdir('assets', { recursive: true });
 const outputs = [];
 for (const [extension, files, options] of [
