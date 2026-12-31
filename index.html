@@ -58,7 +58,7 @@
   }
 }</script>
     <link rel="preload" href="assets/inter-latin-0a9f1dfdbf77.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/site-4ef56a274d65.css">
+    <link rel="stylesheet" href="assets/site-152b300a50fe.css">
 </head>
 <body class="font-sans">
 <header class="mast">
@@ -94,11 +94,35 @@
 
                 <a href="mailto:almocerajeffreys@gmail.com" aria-label="Email Jeffrey"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM2 6l10 7L22 6"/></svg></a>
                 </div>
+                <span class="new-year">Happy New Year!</span>
             </div>
         </div>
         <figure class="studio">
             <img src="assets/img-000cbead3c9d.webp" srcset="assets/img-073e74be41b0.webp 400w, assets/img-000cbead3c9d.webp 800w" sizes="(max-width: 740px) 80vw, 430px" width="800" height="1200" fetchpriority="high" alt="Jeffrey Almocera, virtual assistant based in the Philippines">
-            <svg class="rays" aria-hidden="true" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6"><path d="M9 55l32 3M21 18l29 24M58 6l7 24"/></svg>
+            <svg class="firework" viewBox="-52 -52 104 104" aria-hidden="true">
+                <defs>
+                    <g id="spark-pair" fill="currentColor" stroke="currentColor" stroke-linecap="round">
+                        <path d="M0-14V-34 M0-41V-42" stroke-width="3.5"/>
+                        <path d="M5-11L11-26" stroke-width="2.5"/>
+                        <circle cx="14" cy="-34" r="1.5"/>
+                    </g>
+                    <g id="burst">
+                        <use href="#spark-pair"/>
+                        <use href="#spark-pair" transform="rotate(45)"/>
+                        <use href="#spark-pair" transform="rotate(90)"/>
+                        <use href="#spark-pair" transform="rotate(135)"/>
+                        <use href="#spark-pair" transform="rotate(180)"/>
+                        <use href="#spark-pair" transform="rotate(225)"/>
+                        <use href="#spark-pair" transform="rotate(270)"/>
+                        <use href="#spark-pair" transform="rotate(315)"/>
+                        <path fill="#efa825" d="M0-9Q1-1 8 0Q1 1 0 9Q-1 1-8 0Q-1-1 0-9"/>
+                    </g>
+                </defs>
+                <use href="#burst"/>
+            </svg>
+            <svg class="firework firework-gold" viewBox="-52 -52 104 104" aria-hidden="true">
+                <use href="#burst" transform="rotate(15)"/>
+            </svg>
             <figcaption>Available for work</figcaption>
         </figure>
     </article>

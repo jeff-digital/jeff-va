@@ -40,7 +40,35 @@ body { background:white; color:var(--ink); font-family:Inter,Arial,sans-serif }
 .studio:before,.studio:after { content:""; position:absolute; z-index:-1 }
 .studio:before { inset:6px -12px -7px 14px; background:var(--accent); transform:rotate(5deg); border-radius:34px }
 .studio:after { width:34%; height:32%; bottom:6%; right:-20%; background:radial-gradient(#9cbbfa 1.7px,transparent 2px) 0 0/15px 15px; z-index:-2 }
-.rays { position:absolute; width:16%; top:-6%; left:-13%; color:var(--accent) }
+/* New Year accents */
+.connect { display:flex; align-items:center; gap:18px; margin-top:26px }
+.connect .networks { margin-top:0 }
+.new-year { border-left:1px solid #cdd8ee; padding-left:18px; color:var(--ink); font-size:14px; font-weight:580 }
+.new-year::before { content:"✦"; margin-right:7px; color:#d89115 }
+.firework {
+    position:absolute;
+    pointer-events:none;
+    width:26%;
+    top:-10%;
+    left:-18%;
+    color:var(--accent);
+}
+.firework-gold { width:17%; top:7%; left:96%; color:#e9a126 }
+@media (prefers-reduced-motion:no-preference) {
+    .firework { animation:new-year-burst 1s ease-out both }
+    .firework-gold { animation-delay:.35s }
+}
+@keyframes new-year-burst {
+    from { transform:scale(.12); opacity:0 }
+    65% { transform:scale(1.06); opacity:1 }
+    to { transform:scale(1); opacity:1 }
+}
+@media(max-width:740px) {
+    .connect { justify-content:center; margin-top:17px; gap:12px }
+    .new-year { padding-left:12px; font-size:13px }
+    .firework { top:-9%; left:-15% }
+    .firework-gold { top:9%; left:94% }
+}
 .studio figcaption { position:absolute; bottom:8%; left:-11%; background:white; border-radius:40px; display:flex; align-items:center; gap:13px; padding:14px 22px; font-weight:640; font-size:15px; box-shadow:0 8px 28px #12204126 }
 .studio figcaption:before { content:""; width:10px; height:10px; border-radius:50%; background:#14b878; box-shadow:0 0 0 5px #dcfaef }
 .summary-band { background:#f6f9ff; border-block:1px solid var(--line) }
