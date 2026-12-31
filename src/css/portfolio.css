@@ -240,3 +240,12 @@ body { overflow-x:clip }
 .cv-row div a:hover { text-decoration:underline }
 .cv-row .action { height:42px; padding-inline:14px; font-size:14px }
 @media(max-width:355px) { .cv-row .action { width:100% } }
+
+/* Vacation mode also works before scripts load. */
+body[data-vacation] .regular-status,
+body:not([data-vacation]) .vacation-status { display:none }
+body[data-vacation] .studio figcaption::before,
+body[data-vacation] .availability-dot {
+    background:#cb800c;
+    box-shadow:0 0 0 4px #fff1d6;
+}

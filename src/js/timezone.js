@@ -1,4 +1,7 @@
 (() => {
+    // Removing data-vacation from the body restores the normal schedule.
+    if (document.body.hasAttribute("data-vacation")) return;
+
     const status = document.getElementById("availabilityStatus");
     const phrase = document.getElementById("availabilityState");
     const timing = document.getElementById("availabilityTiming");
