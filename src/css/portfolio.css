@@ -53,17 +53,6 @@ body { background:white; color:var(--ink); font-family:Inter,Arial,sans-serif }
     white-space:nowrap;
 }
 .holiday-note span::before { content:"✦"; color:#cb8100; margin-right:6px }
-#firework-toggle {
-    width:28px;
-    height:28px;
-    border-radius:50%;
-    background:#eff4ff;
-    color:var(--accent);
-}
-#firework-toggle:hover { background:#dfe9ff }
-#firework-toggle svg { width:11px; margin:auto }
-#firework-toggle .play-icon,.fireworks-paused .pause-icon { display:none }
-.fireworks-paused #firework-toggle .play-icon { display:block }
 @media(min-width:801px) {
     #mainNav #links { margin:0 auto 0 16px; gap:clamp(15px,2.25vw,36px) }
 }
@@ -101,10 +90,6 @@ body { background:white; color:var(--ink); font-family:Inter,Arial,sans-serif }
     .firework .launch { animation:rocket-rise 3.2s ease-out var(--delay,0s) infinite both }
     .firework .bloom { animation:new-year-burst 3.2s ease-out var(--delay,0s) infinite both }
     .firework .embers { animation:spark-drift 3.2s ease-out var(--delay,0s) infinite both }
-    .fireworks-paused .firework > :is(.launch,.bloom,.embers) { animation-play-state:paused }
-}
-@media (prefers-reduced-motion:reduce) {
-    #firework-toggle { display:none }
 }
 @keyframes rocket-rise {
     0% { transform:translateY(45px) scale(.5); opacity:0 }
