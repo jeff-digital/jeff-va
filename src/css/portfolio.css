@@ -41,10 +41,50 @@ body { background:white; color:var(--ink); font-family:Inter,Arial,sans-serif }
 .studio:before { inset:6px -12px -7px 14px; background:var(--accent); transform:rotate(5deg); border-radius:34px }
 .studio:after { width:34%; height:32%; bottom:6%; right:-20%; background:radial-gradient(#9cbbfa 1.7px,transparent 2px) 0 0/15px 15px; z-index:-2 }
 /* New Year accents */
-.connect { display:flex; align-items:center; gap:18px; margin-top:26px }
-.connect .networks { margin-top:0 }
-.new-year { border-left:1px solid #cdd8ee; padding-left:18px; color:var(--ink); font-size:14px; font-weight:580 }
-.new-year::before { content:"✦"; margin-right:7px; color:#d89115 }
+.holiday-note {
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin-left:18px;
+    margin-right:auto;
+    color:var(--ink);
+    font-size:14px;
+    font-weight:600;
+    white-space:nowrap;
+}
+.holiday-note span::before { content:"✦"; color:#cb8100; margin-right:6px }
+#firework-toggle {
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    background:#eff4ff;
+    color:var(--accent);
+}
+#firework-toggle:hover { background:#dfe9ff }
+#firework-toggle svg { width:11px; margin:auto }
+#firework-toggle .play-icon,.fireworks-paused .pause-icon { display:none }
+.fireworks-paused #firework-toggle .play-icon { display:block }
+@media(min-width:801px) {
+    #mainNav #links { margin:0 auto 0 16px; gap:clamp(15px,2.25vw,36px) }
+}
+@media(min-width:801px) and (max-width:970px) {
+    #mainNav #links { font-size:13px; gap:12px; margin-left:8px }
+    #mainNav .action { padding-inline:12px; gap:5px; font-size:13px }
+}
+@media(max-width:970px) {
+    .holiday-note { margin-left:10px; font-size:12px; gap:4px }
+}
+@media(max-width:420px) {
+    .mast .action { padding-inline:10px; gap:4px; font-size:12px }
+    #menuToggle { margin-left:8px; width:24px }
+    .holiday-note { font-size:11px; margin-left:6px }
+    .holiday-note span::before { display:none }
+}
+@media(max-width:365px) {
+    .mast .action svg { display:none }
+    .mast .action { padding-inline:8px }
+    .holiday-note { font-size:10px }
+}
 .firework {
     position:absolute;
     pointer-events:none;
@@ -54,18 +94,38 @@ body { background:white; color:var(--ink); font-family:Inter,Arial,sans-serif }
     color:var(--accent);
 }
 .firework-gold { width:17%; top:7%; left:96%; color:#e9a126 }
+.firework { overflow:visible }
+.firework-gold { --delay:1.6s }
+.launch,.embers { opacity:0 }
 @media (prefers-reduced-motion:no-preference) {
-    .firework { animation:new-year-burst 1s ease-out both }
-    .firework-gold { animation-delay:.35s }
+    .firework .launch { animation:rocket-rise 3.2s ease-out var(--delay,0s) infinite both }
+    .firework .bloom { animation:new-year-burst 3.2s ease-out var(--delay,0s) infinite both }
+    .firework .embers { animation:spark-drift 3.2s ease-out var(--delay,0s) infinite both }
+    .fireworks-paused .firework > :is(.launch,.bloom,.embers) { animation-play-state:paused }
+}
+@media (prefers-reduced-motion:reduce) {
+    #firework-toggle { display:none }
+}
+@keyframes rocket-rise {
+    0% { transform:translateY(45px) scale(.5); opacity:0 }
+    5% { opacity:1 }
+    11% { transform:translateY(0) scale(1.1); opacity:1 }
+    14%,100% { opacity:0 }
 }
 @keyframes new-year-burst {
-    from { transform:scale(.12); opacity:0 }
-    65% { transform:scale(1.06); opacity:1 }
-    to { transform:scale(1); opacity:1 }
+    0%,10% { transform:scale(.08); opacity:0 }
+    15% { opacity:1 }
+    30% { transform:scale(.96); opacity:1 }
+    46% { transform:translateY(2px) scale(1); opacity:.95 }
+    68%,100% { transform:translateY(9px) scale(1.08); opacity:0 }
+}
+@keyframes spark-drift {
+    0%,20% { transform:scale(.72); opacity:0 }
+    34% { transform:scale(1.14); opacity:.95 }
+    53% { transform:translateY(3px) scale(1.24); opacity:.65 }
+    73%,100% { transform:translateY(15px) scale(1.28); opacity:0 }
 }
 @media(max-width:740px) {
-    .connect { justify-content:center; margin-top:17px; gap:12px }
-    .new-year { padding-left:12px; font-size:13px }
     .firework { top:-9%; left:-15% }
     .firework-gold { top:9%; left:94% }
 }

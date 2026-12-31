@@ -1,4 +1,15 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const fireworkToggle = document.getElementById("firework-toggle");
+    if (fireworkToggle) {
+        fireworkToggle.hidden = false;
+        fireworkToggle.addEventListener("click", () => {
+            const paused = document.body.classList.toggle("fireworks-paused");
+            const label = paused ? "Resume fireworks" : "Pause fireworks";
+            fireworkToggle.setAttribute("aria-label", label);
+            fireworkToggle.title = label;
+        });
+    }
+
     const whatsappModal = document.getElementById("whatsappQrModal");
     const whatsappTriggers = document.querySelectorAll(".whatsapp-qr-trigger");
     const closeWhatsAppButtons = document.querySelectorAll(".whatsapp-qr-close");
